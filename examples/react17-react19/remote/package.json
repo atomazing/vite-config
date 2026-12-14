@@ -1,0 +1,19 @@
+{
+  "name": "example-react19-remote",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@atomazing-org/vite-config": "0.2.11",
+    "@emotion/react": "11.14.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "vite": "7.0.5"
+  }
+}

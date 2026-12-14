@@ -1,0 +1,19 @@
+{
+  "name": "example-react17-host",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@atomazing-org/vite-config": "0.2.11",
+    "@emotion/react": "11.11.4",
+    "react": "17.0.2",
+    "react-dom": "17.0.2"
+  },
+  "devDependencies": {
+    "vite": "7.0.5"
+  }
+}

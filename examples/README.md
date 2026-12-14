@@ -13,6 +13,9 @@ Remote application that exposes `./mount` through Module Federation.
 3. `examples/microfrontends/host`
 Host application that imports `remote/mount` and renders it at runtime.
 
+4. `examples/react17-react19`
+React 17 host that embeds a React 19 remote. See its [README](./react17-react19/README.md).
+
 ## Quick start
 
 1. Basic example:
