@@ -4,7 +4,11 @@ Dates are npm publish dates. Entries for 0.2.0–0.2.11 were restored from the p
 
 ## 0.3.0 — unreleased
 
+- Security: Vite 7.0.5 → 7.3.8. Versions 7.0.0–7.3.7 have a critical vulnerability in a development server that is
+  open to the network. The package pins Vite exactly, so set the same version in your app: `vite@7.3.8`.
 - Changed: `@module-federation/vite` 1.6.0 → 1.26.1.
+- Changed: newer versions within the same major line for `@vitejs/plugin-react` (4.7.0), Lingui (5.9.5),
+  `vite-plugin-pwa` (1.3.0), Workbox (7.4.1), `vite-plugin-checker` (0.14.5) and `vite-plugin-qrcode` (0.4.1).
 - Changed: type generation (`dts`) is off unless you turn it on in `moduleFederationOptions`. Newer plugin versions run
   it on every build, log an error when there is no `tsconfig.json` and put type archives into `dist`.
 
