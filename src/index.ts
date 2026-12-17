@@ -17,6 +17,8 @@ type Args = {
 	enableHttps?: boolean
 	moduleFederationOptions?: Partial<ModuleFederationOptions> & Pick<ModuleFederationOptions, 'name'>
 	reactPluginOptions?: ReactPluginOptions
+	enableI18n?: boolean
+	/** @deprecated Опечатка в имени, используйте enableI18n */
 	enableI8n?: boolean
 	checkTypescript?: boolean
 } & UserConfig
@@ -35,7 +37,7 @@ type Args = {
  * @param {Args} config - Объект конфигурации с опциональными параметрами
  * @param {boolean} [config.enableDevPwa=false] - Включить PWA в режиме разработки. Показывает QR код для локальных IP адресов
  * @param {boolean} [config.enableHttps=false] - Включить HTTPS с самоподписанным сертификатом
- * @param {boolean} [config.enableI8n=false] - Включить поддержку интернационализации с Lingui
+ * @param {boolean} [config.enableI18n=false] - Включить поддержку интернационализации с Lingui
  * @param {boolean} [config.checkTypescript=true] - Включить проверку TypeScript во время разработки
  * @param {Partial<ModuleFederationOptions> & Pick<ModuleFederationOptions, 'name'>} [config.moduleFederationOptions] - Настройки Module Federation для микрофронтендов
  * @param {ReactPluginOptions} [config.reactPluginOptions] - Дополнительные опции для React плагина
@@ -62,7 +64,7 @@ type Args = {
  *   moduleFederationOptions: {
  *     name: 'myApp',
  *     remotes: {
- *       remoteApp: 'remoteApp@http://localhost:3001/remoteEntry.js'
+ *       remoteApp: { type: 'module', name: 'remoteApp', entry: 'http://localhost:3001/remoteEntry.js' }
  *     }
  *   }
  * })
@@ -73,7 +75,8 @@ type Args = {
 export async function createViteConfig({
 	enableDevPwa = false,
 	enableHttps = false,
-	enableI8n = false,
+	enableI18n,
+	enableI8n,
 	checkTypescript = true,
 	moduleFederationOptions,
 	reactPluginOptions,
@@ -148,7 +151,10 @@ export async function createViteConfig({
 	}
 
 	// Интернационализация (i18n)
-	if (enableI8n) {
+	if (enableI8n !== undefined) {
+		console.warn('⚠️  [i18n] Опция enableI8n устарела, используйте enableI18n')
+	}
+	if (enableI18n ?? enableI8n) {
 		console.log('🌍 [i18n] Инициализация интернационализации с Lingui')
 		babelPlugins.push('@lingui/babel-plugin-lingui-macro')
 		plugins.push(lingui())

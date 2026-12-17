@@ -1,11 +1,16 @@
 {
 	"name": "@atomazing-org/vite-config",
-	"version": "0.2.10",
+	"version": "0.2.12",
 	"private": false,
 	"description": "A library providing a vite configuration with including PWA and MF supports.",
 	"author": "RatzNikita + MarkSinD",
 	"license": "MIT",
 	"homepage": "https://github.com/atomazing/vite-config",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/atomazing/vite-config.git"
+	},
+	"bugs": "https://github.com/atomazing/vite-config/issues",
 	"keywords": [
 		"atomazing-org",
 		"vite-config",
@@ -31,7 +36,9 @@
 		"dist",
 		"configs",
 		"examples/assets",
-		"README.md"
+		"README.md",
+		"CHANGELOG.md",
+		"docs"
 	],
 	"publishConfig": {
 		"access": "public",
@@ -48,6 +55,7 @@
 		"check:examples:types": "node ./scripts/check-examples.mjs types",
 		"check:examples:smoke": "node ./scripts/smoke-examples.mjs",
 		"check:examples": "node ./scripts/check-examples.mjs all",
+		"example:react17": "node ./examples/react17-react19/start.mjs",
 		"capture:examples:screenshots": "node ./scripts/capture-example-screenshots.mjs"
 	},
 	"peerDependencies": {
