@@ -2,7 +2,7 @@
 
 Dates are npm publish dates. Entries for 0.2.0–0.2.11 were restored from the published packages and the git history.
 
-## 0.3.0 — unreleased
+## 0.3.0 — 2026-12-17
 
 - Security: Vite 7.0.5 → 7.3.8. Versions 7.0.0–7.3.7 have a critical vulnerability in a development server that is
   open to the network. The package pins Vite exactly, so set the same version in your app: `vite@7.3.8`.
