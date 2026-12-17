@@ -10,12 +10,14 @@ import basicSsl from '@vitejs/plugin-basic-ssl'
 import tsconfigPaths from 'vite-tsconfig-paths'
 import checker from 'vite-plugin-checker'
 import { findTsModule } from './helpers'
-import { ModuleFederationOptions } from '@module-federation/vite/lib/utils/normalizeModuleFederationOptions'
 import { lingui } from '@lingui/vite-plugin'
 
 // Babel ищет плагин по имени от папки приложения, а под pnpm зависимости библиотеки там не видны.
 // Полный путь работает при любом менеджере пакетов и любом способе запуска Vite.
 const resolvePlugin = createRequire(import.meta.url).resolve
+
+// Тип берём из самой функции: внутренние пути плагина меняются от версии к версии
+type ModuleFederationOptions = Parameters<typeof federation>[0]
 
 type Args = {
 	enableDevPwa?: boolean
@@ -138,6 +140,9 @@ export async function createViteConfig({
 		plugins.push(
 			federation({
 				filename: 'remoteEntry.js',
+				// Новые версии плагина сами генерируют типы: без tsconfig.json это ошибка в логе сборки,
+				// а в dist попадают лишние архивы. Кому типы нужны, включает dts в moduleFederationOptions
+				dts: false,
 				...moduleFederationOptions,
 			}),
 		)

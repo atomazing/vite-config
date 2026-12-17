@@ -1,6 +1,6 @@
 {
 	"name": "@atomazing-org/vite-config",
-	"version": "0.2.12",
+	"version": "0.3.0",
 	"private": false,
 	"description": "A library providing a vite configuration with including PWA and MF supports.",
 	"author": "RatzNikita + MarkSinD",
@@ -70,11 +70,11 @@
 		"vitest": "3.2.4"
 	},
 	"dependencies": {
-		"@inquirer/prompts": "7.7.1",
 		"@emotion/babel-plugin": "11.13.5",
+		"@inquirer/prompts": "7.7.1",
 		"@lingui/babel-plugin-lingui-macro": "5.3.3",
 		"@lingui/vite-plugin": "5.8.0",
-		"@module-federation/vite": "1.6.0",
+		"@module-federation/vite": "1.26.1",
 		"@vitejs/plugin-basic-ssl": "2.1.0",
 		"@vitejs/plugin-react": "4.6.0",
 		"esbuild": "0.25.8",
