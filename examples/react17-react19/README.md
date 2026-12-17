@@ -5,6 +5,16 @@ Shows how an old React 17 app can embed a new screen written with React 19. The 
 
 ## Run
 
+From the repository root, one command installs both apps and starts them (needs Node.js 20.19+ and pnpm):
+
+```bash
+pnpm example:react17
+```
+
+Open `http://localhost:3000`. The remote alone is at `http://localhost:3001`.
+
+The same by hand:
+
 ```bash
 pnpm --dir examples/react17-react19/remote install
 pnpm --dir examples/react17-react19/host install
@@ -16,8 +26,6 @@ Development, in two terminals:
 pnpm --dir examples/react17-react19/remote dev
 pnpm --dir examples/react17-react19/host dev
 ```
-
-Open `http://localhost:3000`. The remote alone is at `http://localhost:3001`.
 
 Check the built apps (needs Node.js 20.11+ and Chrome; set `CHROME` if it is installed elsewhere):
 

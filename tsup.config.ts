@@ -22,7 +22,8 @@ export default defineConfig([
 		minify: true, // minify output
 		clean: true, // clean output directory before build
 		sourcemap: true, // generate sourcemaps (useful for debugging)
-		target: 'es2018', // JavaScript target (supports modern features like async/await)
+		shims: true, // import.meta.url in the CommonJS build
+		target: 'es2022', // Node.js 20+, required by Vite 7; import.meta needs at least es2020
 		skipNodeModulesBundle: true,
 		esbuildPlugins: [executablePlugin()],
 	},

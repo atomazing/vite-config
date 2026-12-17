@@ -1,4 +1,5 @@
 /// <reference types="vitest" />
+import { createRequire } from 'node:module'
 import { defineConfig, PluginOption, UserConfig } from 'vite'
 import { federation } from '@module-federation/vite'
 import react, { Options as ReactPluginOptions } from '@vitejs/plugin-react'
@@ -9,14 +10,22 @@ import basicSsl from '@vitejs/plugin-basic-ssl'
 import tsconfigPaths from 'vite-tsconfig-paths'
 import checker from 'vite-plugin-checker'
 import { findTsModule } from './helpers'
-import { ModuleFederationOptions } from '@module-federation/vite/lib/utils/normalizeModuleFederationOptions'
 import { lingui } from '@lingui/vite-plugin'
+
+// Babel ищет плагин по имени от папки приложения, а под pnpm зависимости библиотеки там не видны.
+// Полный путь работает при любом менеджере пакетов и любом способе запуска Vite.
+const resolvePlugin = createRequire(import.meta.url).resolve
+
+// Тип берём из самой функции: внутренние пути плагина меняются от версии к версии
+type ModuleFederationOptions = Parameters<typeof federation>[0]
 
 type Args = {
 	enableDevPwa?: boolean
 	enableHttps?: boolean
 	moduleFederationOptions?: Partial<ModuleFederationOptions> & Pick<ModuleFederationOptions, 'name'>
 	reactPluginOptions?: ReactPluginOptions
+	enableI18n?: boolean
+	/** @deprecated Опечатка в имени, используйте enableI18n */
 	enableI8n?: boolean
 	checkTypescript?: boolean
 } & UserConfig
@@ -35,7 +44,7 @@ type Args = {
  * @param {Args} config - Объект конфигурации с опциональными параметрами
  * @param {boolean} [config.enableDevPwa=false] - Включить PWA в режиме разработки. Показывает QR код для локальных IP адресов
  * @param {boolean} [config.enableHttps=false] - Включить HTTPS с самоподписанным сертификатом
- * @param {boolean} [config.enableI8n=false] - Включить поддержку интернационализации с Lingui
+ * @param {boolean} [config.enableI18n=false] - Включить поддержку интернационализации с Lingui
  * @param {boolean} [config.checkTypescript=true] - Включить проверку TypeScript во время разработки
  * @param {Partial<ModuleFederationOptions> & Pick<ModuleFederationOptions, 'name'>} [config.moduleFederationOptions] - Настройки Module Federation для микрофронтендов
  * @param {ReactPluginOptions} [config.reactPluginOptions] - Дополнительные опции для React плагина
@@ -62,7 +71,7 @@ type Args = {
  *   moduleFederationOptions: {
  *     name: 'myApp',
  *     remotes: {
- *       remoteApp: 'remoteApp@http://localhost:3001/remoteEntry.js'
+ *       remoteApp: { type: 'module', name: 'remoteApp', entry: 'http://localhost:3001/remoteEntry.js' }
  *     }
  *   }
  * })
@@ -73,7 +82,8 @@ type Args = {
 export async function createViteConfig({
 	enableDevPwa = false,
 	enableHttps = false,
-	enableI8n = false,
+	enableI18n,
+	enableI8n,
 	checkTypescript = true,
 	moduleFederationOptions,
 	reactPluginOptions,
@@ -87,7 +97,7 @@ export async function createViteConfig({
 
 	const { plugins: userPlugins, build, ...restUserConfig } = userConfig
 	const plugins: PluginOption[] = []
-	const babelPlugins = ['@emotion/babel-plugin']
+	const babelPlugins = [resolvePlugin('@emotion/babel-plugin')]
 	
 
 	// PWA конфигурация
@@ -130,6 +140,9 @@ export async function createViteConfig({
 		plugins.push(
 			federation({
 				filename: 'remoteEntry.js',
+				// Новые версии плагина сами генерируют типы: без tsconfig.json это ошибка в логе сборки,
+				// а в dist попадают лишние архивы. Кому типы нужны, включает dts в moduleFederationOptions
+				dts: false,
 				...moduleFederationOptions,
 			}),
 		)
@@ -148,9 +161,12 @@ export async function createViteConfig({
 	}
 
 	// Интернационализация (i18n)
-	if (enableI8n) {
+	if (enableI8n !== undefined) {
+		console.warn('⚠️  [i18n] Опция enableI8n устарела, используйте enableI18n')
+	}
+	if (enableI18n ?? enableI8n) {
 		console.log('🌍 [i18n] Инициализация интернационализации с Lingui')
-		babelPlugins.push('@lingui/babel-plugin-lingui-macro')
+		babelPlugins.push(resolvePlugin('@lingui/babel-plugin-lingui-macro'))
 		plugins.push(lingui())
 		console.log('✅ [i18n] @lingui/vite-plugin успешно подключен')
 	} else {

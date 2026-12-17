@@ -48,10 +48,12 @@ cd my-app
 pnpm install
 ```
 
-3. Add `@atomazing-org/vite-config`:
+3. Add `@atomazing-org/vite-config`, Emotion (the config compiles JSX through it) and Node types (the shared
+   TypeScript config needs them):
 
 ```bash
-pnpm add @atomazing-org/vite-config
+pnpm add @emotion/react
+pnpm add -D @atomazing-org/vite-config @types/node
 ```
 
 4. Replace `vite.config.ts`:
@@ -116,6 +118,10 @@ pnpm --dir examples/microfrontends/remote dev
 pnpm --dir examples/microfrontends/host dev
 ```
 
+### Option C: Move an existing create-react-app project
+
+See the [step-by-step guide](./docs/migrate-from-create-react-app.md).
+
 ## Quick Start
 
 Create `vite.config.ts`:
@@ -138,8 +144,9 @@ export default createViteConfig({
   Enable PWA dev mode and QR plugin behavior.
 - `enableHttps?: boolean`  
   Enable self-signed HTTPS in development.
-- `enableI8n?: boolean`  
-  Enable Lingui integration.
+- `enableI18n?: boolean`  
+  Enable Lingui integration. Needs a `lingui.config.ts` (or `.js`) in the project root. The old misspelled name
+  `enableI8n` still works but is deprecated.
 - `checkTypescript?: boolean`  
   Enable/disable TypeScript checks in dev (`true` by default).
 - `moduleFederationOptions?: Partial<ModuleFederationOptions> & Pick<ModuleFederationOptions, 'name'>`  
@@ -170,7 +177,11 @@ export default createViteConfig({
 	moduleFederationOptions: {
 		name: 'host',
 		remotes: {
-			remote: 'remote@https://example.com/remoteEntry.js',
+			remote: {
+				type: 'module',
+				name: 'remote',
+				entry: 'https://example.com/remoteEntry.js',
+			},
 		},
 		shared: {
 			react: { singleton: true },
@@ -179,6 +190,12 @@ export default createViteConfig({
 	},
 })
 ```
+
+Keep the object form: `@module-federation/vite` builds the remote as an ES module, and the short string form
+`remote@url` loads it as a plain script and fails.
+
+`shared` is optional. Without it each app loads its own copy of React, so a React 17 host can embed a React 19
+screen: see [examples/react17-react19](./examples/react17-react19/README.md).
 
 ### Module Federation Remote
 
@@ -232,6 +249,12 @@ In addition to `createViteConfig`, the package re-exports:
 
 ## Examples
 
+The quickest one to try is a React 17 page with a React 19 screen inside. One command installs and starts both apps:
+
+```bash
+pnpm example:react17
+```
+
 Interactive examples are available in `examples/`:
 
 - `examples/basic` - baseline `createViteConfig` usage and feature overview.
@@ -256,6 +279,7 @@ Detailed docs:
 - `examples/README.md`
 - `examples/basic/README.md`
 - `examples/microfrontends/README.md`
+- `examples/react17-react19/README.md`
 
 Gallery by example:
 
