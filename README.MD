@@ -145,7 +145,8 @@ export default createViteConfig({
 - `enableHttps?: boolean`  
   Enable self-signed HTTPS in development.
 - `enableI18n?: boolean`  
-  Enable Lingui integration. The old misspelled name `enableI8n` still works but is deprecated.
+  Enable Lingui integration. Needs a `lingui.config.ts` (or `.js`) in the project root. The old misspelled name
+  `enableI8n` still works but is deprecated.
 - `checkTypescript?: boolean`  
   Enable/disable TypeScript checks in dev (`true` by default).
 - `moduleFederationOptions?: Partial<ModuleFederationOptions> & Pick<ModuleFederationOptions, 'name'>`  
