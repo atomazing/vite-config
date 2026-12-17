@@ -8,12 +8,12 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@atomazing-org/vite-config": "0.2.11",
+    "@atomazing-org/vite-config": "0.3.0",
     "@emotion/react": "11.14.0",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "vite": "7.0.5"
+    "vite": "7.3.8"
   }
 }

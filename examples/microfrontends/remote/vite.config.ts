@@ -21,7 +21,7 @@ export default defineConfig(({ command, isPreview }) => createViteConfig({
 	},
 	enableDevPwa: DEV_ENABLE_PWA,
 	enableHttps: DEV_ENABLE_HTTPS,
-	enableI8n: false,
+	enableI18n: false,
 	preview: {
 		port: 3001,
 	},
