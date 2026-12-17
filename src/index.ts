@@ -1,4 +1,5 @@
 /// <reference types="vitest" />
+import { createRequire } from 'node:module'
 import { defineConfig, PluginOption, UserConfig } from 'vite'
 import { federation } from '@module-federation/vite'
 import react, { Options as ReactPluginOptions } from '@vitejs/plugin-react'
@@ -11,6 +12,10 @@ import checker from 'vite-plugin-checker'
 import { findTsModule } from './helpers'
 import { ModuleFederationOptions } from '@module-federation/vite/lib/utils/normalizeModuleFederationOptions'
 import { lingui } from '@lingui/vite-plugin'
+
+// Babel ищет плагин по имени от папки приложения, а под pnpm зависимости библиотеки там не видны.
+// Полный путь работает при любом менеджере пакетов и любом способе запуска Vite.
+const resolvePlugin = createRequire(import.meta.url).resolve
 
 type Args = {
 	enableDevPwa?: boolean
@@ -90,7 +95,7 @@ export async function createViteConfig({
 
 	const { plugins: userPlugins, build, ...restUserConfig } = userConfig
 	const plugins: PluginOption[] = []
-	const babelPlugins = ['@emotion/babel-plugin']
+	const babelPlugins = [resolvePlugin('@emotion/babel-plugin')]
 	
 
 	// PWA конфигурация
@@ -156,7 +161,7 @@ export async function createViteConfig({
 	}
 	if (enableI18n ?? enableI8n) {
 		console.log('🌍 [i18n] Инициализация интернационализации с Lingui')
-		babelPlugins.push('@lingui/babel-plugin-lingui-macro')
+		babelPlugins.push(resolvePlugin('@lingui/babel-plugin-lingui-macro'))
 		plugins.push(lingui())
 		console.log('✅ [i18n] @lingui/vite-plugin успешно подключен')
 	} else {

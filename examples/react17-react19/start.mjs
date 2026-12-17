@@ -12,7 +12,16 @@ const apps = [
 const servers = []
 
 const stop = code => {
-	for (const server of servers) server.kill()
+	for (const { pid } of servers) {
+		// the server runs under a shell, so the whole process tree has to go
+		if (process.platform === 'win32') {
+			spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' })
+		} else {
+			try {
+				process.kill(-pid)
+			} catch {}
+		}
+	}
 	process.exit(code)
 }
 
@@ -28,9 +37,12 @@ for (const { name } of apps) {
 }
 
 for (const { name, port } of apps) {
-	// strictPort: the host looks for the remote on port 3001, so a silent switch to another port would break it
-	const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(port), '--strictPort'], {
+	// strictPort: the host looks for the remote on port 3001, so a silent switch to another port would break it.
+	// 127.0.0.1: by default Vite may listen on IPv6 only, and some VPNs and firewalls block it even locally.
+	const server = spawn(`pnpm exec vite --host 127.0.0.1 --port ${port} --strictPort`, {
 		cwd: path.join(here, name),
+		shell: true,
+		detached: process.platform !== 'win32',
 		stdio: ['ignore', 'ignore', 'inherit'],
 	})
 	server.on('exit', code => {
@@ -42,7 +54,7 @@ for (const { name, port } of apps) {
 
 const answers = async port => {
 	try {
-		return (await fetch(`http://localhost:${port}/`)).ok
+		return (await fetch(`http://127.0.0.1:${port}/`)).ok
 	} catch {
 		return false
 	}

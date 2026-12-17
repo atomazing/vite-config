@@ -8,8 +8,12 @@ Dates are npm publish dates. Entries for 0.2.0–0.2.11 were restored from the p
 - Added: `LICENSE` (MIT, as already declared in `package.json`), `repository` and `bugs` links, this changelog.
 - Added: [guide for moving from create-react-app](./docs/migrate-from-create-react-app.md).
 - Added: `pnpm example:react17` installs and starts the React 17 + React 19 example with one command.
+- Fixed: Babel plugins are passed by full path. Under pnpm they were found only when Vite was started by a pnpm
+  command; `node node_modules/vite/bin/vite.js`, editors and test runners failed with
+  `Cannot find package '@emotion/babel-plugin'`.
 - Fixed in the docs: the `remotes` example used the string form `remote@url`, which fails to load a remote built with
   `@module-federation/vite`. The object form with `type: 'module'` is required.
+- Fixed in the docs: the steps for a new app missed `@emotion/react` and `@types/node`, so the first build failed.
 
 ## 0.2.11 — 2026-02-19
 

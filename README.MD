@@ -48,10 +48,12 @@ cd my-app
 pnpm install
 ```
 
-3. Add `@atomazing-org/vite-config`:
+3. Add `@atomazing-org/vite-config`, Emotion (the config compiles JSX through it) and Node types (the shared
+   TypeScript config needs them):
 
 ```bash
-pnpm add @atomazing-org/vite-config
+pnpm add @emotion/react
+pnpm add -D @atomazing-org/vite-config @types/node
 ```
 
 4. Replace `vite.config.ts`:
