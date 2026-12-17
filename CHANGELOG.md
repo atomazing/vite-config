@@ -11,13 +11,6 @@ Dates are npm publish dates. Entries for 0.2.0–0.2.11 were restored from the p
   `vite-plugin-pwa` (1.3.0), Workbox (7.4.1), `vite-plugin-checker` (0.14.5) and `vite-plugin-qrcode` (0.4.1).
 - Changed: type generation (`dts`) is off unless you turn it on in `moduleFederationOptions`. Newer plugin versions run
   it on every build, log an error when there is no `tsconfig.json` and put type archives into `dist`.
-
-**Updating several apps.** If they share React through `shared`, update the host first and the remotes after it. A host on
-0.2.x with a remote on 0.3.0 shows a blank page with no error in the console; a host on 0.3.0 works with remotes on
-0.2.x. Without `shared` both orders work.
-
-## 0.2.12 — unreleased
-
 - Added: `enableI18n`. The misspelled `enableI8n` still works and prints a deprecation warning.
 - Added: `LICENSE` (MIT, as already declared in `package.json`), `repository` and `bugs` links, this changelog.
 - Added: [guide for moving from create-react-app](./docs/migrate-from-create-react-app.md).
@@ -28,6 +21,10 @@ Dates are npm publish dates. Entries for 0.2.0–0.2.11 were restored from the p
 - Fixed in the docs: the `remotes` example used the string form `remote@url`, which fails to load a remote built with
   `@module-federation/vite`. The object form with `type: 'module'` is required.
 - Fixed in the docs: the steps for a new app missed `@emotion/react` and `@types/node`, so the first build failed.
+
+**Updating several apps.** If they share React through `shared`, update the host first and the remotes after it. A host on
+0.2.x with a remote on 0.3.0 shows a blank page with no error in the console; a host on 0.3.0 works with remotes on
+0.2.x. Without `shared` both orders work.
 
 ## 0.2.11 — 2026-02-19
 
