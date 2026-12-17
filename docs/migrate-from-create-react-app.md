@@ -17,7 +17,7 @@ npm install -D @atomazing-org/vite-config vite@7.0.5
 - `@emotion/react` is required: the config compiles JSX through Emotion. Without it the build stops at
   `failed to resolve import "@emotion/react/jsx-runtime"`. If you do not use Emotion, you can pass
   `reactPluginOptions: { jsxImportSource: 'react' }` instead.
-- Keep `vite` on the version the package uses (7.0.5 in 0.2.x), so that two copies do not get installed.
+- Keep `vite` on the version the package uses (7.0.5 in 0.2.x and 0.3.0), so that two copies do not get installed.
 
 npm runs the package setup script, which creates `tsconfig.json` and `vite.config.ts` if they are missing. pnpm skips
 such scripts by default; create the files yourself.

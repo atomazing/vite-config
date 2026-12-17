@@ -2,6 +2,16 @@
 
 Dates are npm publish dates. Entries for 0.2.0–0.2.11 were restored from the published packages and the git history.
 
+## 0.3.0 — unreleased
+
+- Changed: `@module-federation/vite` 1.6.0 → 1.26.1.
+- Changed: type generation (`dts`) is off unless you turn it on in `moduleFederationOptions`. Newer plugin versions run
+  it on every build, log an error when there is no `tsconfig.json` and put type archives into `dist`.
+
+**Updating several apps.** If they share React through `shared`, update the host first and the remotes after it. A host on
+0.2.x with a remote on 0.3.0 shows a blank page with no error in the console; a host on 0.3.0 works with remotes on
+0.2.x. Without `shared` both orders work.
+
 ## 0.2.12 — unreleased
 
 - Added: `enableI18n`. The misspelled `enableI8n` still works and prints a deprecation warning.
